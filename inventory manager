@@ -1,0 +1,125 @@
+# Inventory list to store product records
+inventory = []
+
+# Function to insert a new product
+def insert_product():
+    sku = input("Enter SKU: ")
+
+    # Check for duplicate SKU
+    for item in inventory:
+        if item['sku'] == sku:
+            print("Product with this SKU already exists!")
+            return
+
+    name = input("Enter Product Name: ").strip()
+    if not name:
+        print("Error: Product name cannot be empty.")
+        return
+
+    try:
+        quantity = int(input("Enter Quantity: "))
+        if quantity <= 0:
+            print("Error: Quantity must be positive.")
+            return
+    except ValueError:
+        print("Invalid input. Quantity must be a number.")
+        return
+
+    # Create product dictionary and add to inventory
+    product = {'sku': sku, 'name': name, 'quantity': quantity}
+    inventory.append(product)
+    print("Product inserted successfully.")
+
+# Function to display inventory
+def display_inventory():
+    if not inventory:
+        print("Inventory is empty.")
+        return
+
+    print("\nCurrent Inventory:")
+    print("SKU\t\tProduct Name\t\tQuantity")
+    print("-----------------------------------------------")
+    for item in inventory:
+        print(f"{item['sku']}\t\t{item['name']}\t\t{item['quantity']}")
+    print()
+
+# Function to search product by SKU
+def search_by_sku():
+    sku = input("Enter SKU to search: ")
+    for item in inventory:
+        if item['sku'] == sku:
+            print(f"Found: {item}")
+            return
+    print("Product not found.")
+
+# Function to search product by Name
+def search_by_name():
+    name = input("Enter product name to search: ").strip()
+    for item in inventory:
+        if item['name'].lower() == name.lower():
+            print(f"Found: {item}")
+            return
+    print("Product not found.")
+
+# Function to delete product by SKU
+def delete_product():
+    sku = input("Enter SKU to delete: ")
+    for item in inventory:
+        if item['sku'] == sku:
+            inventory.remove(item)
+            print(f"Product {item['name']} removed from inventory.")
+            return
+    print("Product not found.")
+
+# Function to update product quantity
+def update_quantity():
+    sku = input("Enter SKU to update: ")
+    for item in inventory:
+        if item['sku'] == sku:
+            try:
+                new_qty = int(input("Enter new quantity: "))
+                if new_qty <= 0:
+                    print("Error: Quantity must be positive.")
+                    return
+                item['quantity'] = new_qty
+                print("Quantity updated successfully.")
+            except ValueError:
+                print("Invalid input. Quantity must be a number.")
+            return
+    print("Product not found.")
+
+# Main program loop
+def main():
+    while True:
+        print("\nInventory Stock Manager")
+        print("1. Insert New Product")
+        print("2. Display Inventory")
+        print("3. Search by SKU")
+        print("4. Search by Name")
+        print("5. Update Product Quantity")
+        print("6. Delete Product")
+        print("7. Exit")
+
+        choice = input("Enter your choice (1-7): ")
+
+        if choice == '1':
+            insert_product()
+        elif choice == '2':
+            display_inventory()
+        elif choice == '3':
+            search_by_sku()
+        elif choice == '4':
+            search_by_name()
+        elif choice == '5':
+            update_quantity()
+        elif choice == '6':
+            delete_product()
+        elif choice == '7':
+            print("Exiting Inventory Manager.")
+            break
+        else:
+            print("Invalid choice. Please select from 1 to 7.")
+
+# Run the program
+if __name__ == "__main__":
+    main()
